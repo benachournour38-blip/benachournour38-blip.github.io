@@ -324,140 +324,119 @@ export const INITIAL_SKILL_CATEGORIES: SkillCategory[] = [
 
 export const INITIAL_PROJECTS: ProjectCaseStudy[] = [
   {
-    id: 'single-axis-solar-tracker',
+    id: 'flexdrive-autonomous-simulation',
     indexLabel: '01',
     title: {
-      en: 'Single-Axis Solar Tracker (Arduino Uno · Dual LDR · SG90)',
-      fr: 'Suiveur Solaire Uniaxial (Arduino Uno · Double LDR · SG90)',
+      en: 'FlexDrive — Adaptive 3-Tier Multimodal AI for Autonomous Driving (CARLA)',
+      fr: 'FlexDrive — Architecture IA Multimodale à 3 Niveaux pour Véhicule Autonome (CARLA)',
     },
     category: [
-      { en: 'Embedded Electronics', fr: 'Électronique Embarquée' },
-      { en: 'Closed-Loop Control', fr: 'Commande en Boucle Fermée' },
+      { en: 'Autonomous Driving', fr: 'Véhicule Autonome' },
+      { en: 'Multimodal VLM · PAC · Safety', fr: 'VLM Multimodal · PAC · Sûreté' },
     ],
     status: 'completed',
     shortDescription: {
-      en: 'Closed-loop single-axis solar tracker simulated in Tinkercad and built on an Arduino Uno with two LDR sensors (A0/A1) and an SG90 servo (PWM ~9).',
-      fr: "Prototype de suiveur solaire uniaxial simulé sous Tinkercad puis réalisé sur Arduino Uno avec deux capteurs LDR (A0/A1) et un servomoteur SG90 (PWM ~9).",
+      en: 'Flagship CARLA 0.9.16 architecture uniting 20 Hz ECO control (PID + Pure Pursuit), an independent RSS safety veto, a PAC-calibrated risk trigger (114/115 hazards covered on eval_1), SMART planning (2.6× fewer vetoes in final evaluation), and a 4-bit LoRA Qwen3-VL-2B agent.',
+      fr: "Projet le plus avancé, validé en boucle fermée sous CARLA 0.9.16 : conduite ECO à 20 Hz (PID + Pure Pursuit), veto physique RSS indépendant de l'IA, déclencheur calibré PAC (114/115 dangers couverts sur eval_1), planificateur SMART (vetos divisés par 2,6 en évaluation finale) et agent Qwen3-VL-2B LoRA 4-bit.",
     },
-    coverImage: SOLAR_TRACKER_PHOTO_PATH,
+    coverVideo: FLEXDRIVE_VIDEO_PATH,
     coverCaption: {
-      en: 'Physical single-axis solar tracker prototype combining an Arduino Uno, breadboard wiring, SG90 micro-servo actuator, and pivoted photovoltaic panel.',
-      fr: 'Prototype physique réunissant une carte Arduino Uno, un câblage sur breadboard, un micro-servomoteur SG90 et un panneau photovoltaïque articulé sur un axe.',
+      en: 'FlexDrive real-time telemetry in Rerun on CARLA 0.9.16 (Town10HD, Tesla Model 3): YOLO26n perception, 3D trajectory, ECO/SMART/COMPLEX HUD, PAC score, and RSS/DRAC envelopes.',
+      fr: 'Visualisation temps réel FlexDrive sous Rerun dans CARLA 0.9.16 (Town10HD, Tesla Model 3) : perception YOLO26n, trajectoire 3D, HUD ECO/SMART/COMPLEX, score PAC et marges RSS/DRAC.',
     },
     coverIsIllustrative: false,
-    diagramType: 'solar_tracker',
+    diagramType: 'flexdrive_3tier',
+    architectureImage: FLEXDRIVE_ARCH_DIAGRAM_PATH,
     overview: {
-      en: 'Embedded electronics prototype designed in Tinkercad and built physically. Two photoresistors (LDRs), placed at the top and bottom of the panel and wired as voltage dividers, continuously measure light intensity. An Arduino Uno compares both readings and drives a servo motor that tilts the panel toward the brighter side.',
-      fr: "Prototype d'électronique embarquée conçu sous Tinkercad puis assemblé physiquement. Deux photorésistances (LDR), placées en haut et en bas du panneau et montées en ponts diviseurs, mesurent l'éclairement en permanence. Une carte Arduino Uno compare les deux mesures et commande un servomoteur qui incline le panneau vers le côté le plus éclairé.",
+      en: 'Vision-Language Models (VLMs) understand road scenes well, but they are too slow and too heavy to drive a car continuously. Classical methods are fast, but they do not understand scene context.\n\nFlexDrive combines both. Fast modules drive continuously, and the VLM is only called when the situation becomes risky. An emergency braking layer, independent of the VLM, always remains active. The system is developed and tested in the CARLA simulator.',
+      fr: "Les modèles de vision et de langage (VLM) comprennent bien une scène de route, mais ils sont trop lents et trop lourds pour piloter une voiture en continu. Les méthodes classiques sont rapides, mais elles ne comprennent pas le contexte de la scène.\n\nFlexDrive combine les deux. Des blocs rapides conduisent en permanence, et le VLM n'est appelé que lorsque la situation devient risquée. Un freinage d'urgence, indépendant du VLM, reste toujours actif. Le système est développé et testé dans le simulateur CARLA.",
     },
-    architectureImage: SOLAR_TRACKER_ARCH_DIAGRAM_PATH,
     architectureSummary: {
       en: '',
       fr: '',
     },
-    architectureModules: [
-      {
-        name: { en: 'Dual LDR Optical Sensing (A0 / A1)', fr: 'Double Capteur LDR (A0 / A1)' },
-        detail: {
-          en: 'Two photoresistors with 10 kΩ series resistors on the breadboard measure light intensity at the top and bottom of the panel.',
-          fr: "Deux photorésistances avec résistances de 10 kΩ mesurent la lumière reçue en haut et en bas du panneau.",
-        },
-      },
-      {
-        name: { en: 'Arduino Uno Comparison Logic', fr: 'Commande Arduino Uno' },
-        detail: {
-          en: 'Reads A0/A1 on a 0–1023 scale: above a difference of 50 it tracks the brighter side; at 50 or less it steps back toward 90°.',
-          fr: 'Lit A0/A1 (échelle de 0 à 1023) : au-delà d’un écart de 50 le panneau suit la lumière ; à 50 ou moins il revient vers 90°.',
-        },
-      },
-      {
-        name: { en: 'SG90 Servo (PWM ~9) & Pivot', fr: 'Servomoteur SG90 (PWM ~9)' },
-        detail: {
-          en: 'Starts at 90° and adjusts 1° at a time across a 0° to 180° range.',
-          fr: 'Démarre à 90° et ajuste l’inclinaison 1° à la fois sur une course de 0 à 180°.',
-        },
-      },
-      {
-        name: { en: 'Mini Solar Panel (6 V, 1 W)', fr: 'Mini panneau solaire (6 V, 1 W)' },
-        detail: {
-          en: '110 × 60 mm panel pivoting with both LDRs. Used for demonstration and does not power the Arduino.',
-          fr: "Panneau de 110 × 60 mm qui pivote avec les deux LDR. Il sert à la démonstration et n'alimente pas l'Arduino.",
-        },
-      },
-    ],
-    tools: [
-      'Arduino Uno',
-      'C / C++',
-      '2× LDR',
-      { en: 'SG90 Servo', fr: 'Servomoteur SG90' },
-      'Tinkercad',
-    ],
-    mediaGallery: [
-      {
-        id: 'solar-physical-prototype',
-        type: 'image',
-        title: {
-          en: 'Physical Bench Prototype',
-          fr: 'Prototype Matériel Réel',
-        },
-        caption: {
-          en: 'Physical single-axis solar tracker prototype combining an Arduino Uno, breadboard wiring, SG90 micro-servo actuator, and pivoted photovoltaic panel.',
-          fr: 'Prototype physique réunissant une carte Arduino Uno, un câblage sur breadboard, un micro-servomoteur SG90 et un panneau photovoltaïque articulé sur un axe.',
-        },
-        src: SOLAR_TRACKER_PHOTO_PATH,
-        slotTag: { en: 'Hardware Prototype', fr: 'Prototype matériel' },
-      },
-      {
-        id: 'solar-tinkercad-schematic',
-        type: 'image',
-        title: {
-          en: 'Tinkercad Circuit Schematic',
-          fr: 'Schéma de Câblage Tinkercad',
-        },
-        caption: {
-          en: 'Breadboard 5 V / GND wiring, two LDR voltage dividers on A0/A1, and SG90 servo driven by PWM pin ~9.',
-          fr: 'Câblage 5 V / GND sur breadboard, deux ponts diviseurs LDR sur A0/A1 et commande PWM ~9 vers le SG90.',
-        },
-        src: SOLAR_TRACKER_TINKERCAD_PATH,
-        slotTag: { en: 'Tinkercad Schematic', fr: 'Schéma Tinkercad' },
-      },
-    ],
+    architectureModules: [],
+    tools: ['CARLA 0.9.16', 'Python', 'PyTorch', 'Qwen3-VL-2B (LoRA 4-bit)', 'YOLO26n', 'Kalman', 'GBDT / PAC', 'PID & Pure Pursuit', 'Rerun'],
+    mediaGallery: [],
+    evaluationNotes: {
+      en: "Evaluated on disjoint-seed splits, including 2 out-of-distribution families, then on 128 fresh episodes against an equal-budget random baseline. The PAC guarantee holds on eval_1. SMART reduces vetoes from 141 to 37 on eval_1 and from 74 to 28 in the final evaluation. The agent's gain over the random baseline is not proven: collision analysis shows that STOP caps speed at 30% instead of stopping the car.",
+      fr: "Évalué sur des jeux à graines disjointes, dont 2 familles hors distribution, puis sur 128 épisodes neufs face à un témoin aléatoire de même budget. La garantie PAC est vérifiée sur eval_1. SMART réduit les vetos de 141 à 37 sur eval_1 et de 74 à 28 sur l'évaluation finale. Le gain de l'agent face au hasard n'est pas démontré : l'analyse des collisions indique que STOP limite la vitesse à 30 % au lieu d'arrêter la voiture.",
+    },
     evaluationMetrics: [
       {
-        id: 'solar-mcu',
-        metric: { en: 'Microcontroller', fr: 'Microcontrôleur' },
-        definition: { en: '10-bit ADC & PWM control', fr: 'CAN 10 bits & sortie PWM' },
-        statusValue: { en: 'Arduino Uno', fr: 'Arduino Uno' },
+        id: 'flex-pac-eval1',
+        metric: { en: 'Hazards detected in time', fr: 'Dangers détectés à temps' },
+        definition: {
+          en: 'anticipable hazards (eval_1 · final)',
+          fr: 'dangers anticipables (eval_1 · final)',
+        },
+        statusValue: {
+          en: '114 / 115 (99.1%) · 98.2%',
+          fr: '114 / 115 (99,1 %) · 98,2 %',
+        },
       },
       {
-        id: 'solar-sensors',
-        metric: { en: 'Sensors', fr: 'Capteurs' },
-        definition: { en: 'Differential light sensing', fr: "Mesure différentielle d'éclairement" },
-        statusValue: { en: '2× LDR (A0 / A1)', fr: '2× LDR (A0 / A1)' },
+        id: 'flex-alert-lead',
+        metric: { en: 'Alert lead time', fr: "Avance de l'alerte" },
+        definition: {
+          en: 'median, before emergency braking (eval_1)',
+          fr: "médiane, avant le freinage d'urgence (eval_1)",
+        },
+        statusValue: { en: '2.4 s', fr: '2,4 s' },
       },
       {
-        id: 'solar-actuator',
-        metric: { en: 'Actuator', fr: 'Actionneur' },
-        definition: { en: 'Single-axis panel orientation', fr: 'Orientation uniaxiale du panneau' },
-        statusValue: { en: 'SG90 · PWM ~9', fr: 'SG90 · PWM ~9' },
+        id: 'flex-pac-ood',
+        metric: { en: 'Unseen situations', fr: 'Situations jamais vues' },
+        definition: {
+          en: 'occluded pedestrian, degraded intersection (eval_2)',
+          fr: 'piéton caché, croisement dégradé (eval_2)',
+        },
+        statusValue: { en: '16 / 17 (94.1%)', fr: '16 / 17 (94,1 %)' },
       },
       {
-        id: 'solar-step',
-        metric: { en: 'Tilt step', fr: 'Inclinaison' },
-        definition: { en: 'Incremental panel adjustment', fr: 'Pas de rotation du panneau' },
-        statusValue: { en: '1° at a time', fr: '1° à la fois' },
+        id: 'flex-smart-veto',
+        metric: { en: 'Emergency vetoes with SMART', fr: "Freinages d'urgence avec SMART" },
+        definition: {
+          en: 'eval_1, then final evaluation',
+          fr: 'eval_1, puis évaluation finale',
+        },
+        statusValue: {
+          en: '141 → 37 (÷3.8) · 74 → 28 (÷2.6)',
+          fr: '141 → 37 (÷ 3,8) · 74 → 28 (÷ 2,6)',
+        },
       },
       {
-        id: 'solar-range',
-        metric: { en: 'Servo range', fr: 'Course du servomoteur' },
-        definition: { en: 'Angular range and initial position', fr: 'Plage angulaire et position initiale' },
-        statusValue: { en: '0 to 180°, start at 90°', fr: 'de 0 à 180°, départ à 90°' },
+        id: 'flex-vlm',
+        metric: { en: 'Qwen3-VL-2B Agent (LoRA 4-bit)', fr: 'Agent Qwen3-VL-2B (LoRA 4-bit)' },
+        definition: {
+          en: 'STOP recall, median latency, 0 invalid outputs',
+          fr: 'rappel STOP, latence médiane, 0 sortie invalide',
+        },
+        statusValue: { en: '0.81 · 411 ms', fr: '0,81 · 411 ms' },
       },
       {
-        id: 'solar-threshold',
-        metric: { en: 'Threshold', fr: 'Seuil' },
-        definition: { en: '> 50: tracks light · ≤ 50: returns toward 90° (1° at a time, 0–1023 scale)', fr: '> 50 : suit la lumière · ≤ 50 : revient vers 90° (1° à la fois, échelle de 1023)' },
-        statusValue: { en: '50 / 1023', fr: 'écart de 50 / 1023' },
+        id: 'flex-eco-ctrl',
+        metric: { en: 'Control & trajectory (20 Hz)', fr: 'Commande & trajectoire (20 Hz)' },
+        definition: {
+          en: 'PID (ITAE -13%) and Pure Pursuit (mean lateral error)',
+          fr: 'PID (ITAE -13 %) et Pure Pursuit (écart latéral moy.)',
+        },
+        statusValue: { en: '8.8 cm', fr: '8,8 cm' },
+      },
+    ],
+    lessonsHeading: { en: 'Limits', fr: 'Limites' },
+    lessonsAndFutureWork: [
+      {
+        en: "STOP limits speed to 30% instead of stopping the car, and the agent's gain over a random baseline is not proven.",
+        fr: "STOP limite la vitesse à 30 % au lieu d'arrêter la voiture, et le gain de l'agent face au hasard n'est pas démontré.",
+      },
+      {
+        en: 'The agent only sees one frame at a time, so it cannot perceive motion.',
+        fr: "L'agent ne voit qu'une image à la fois, donc pas le mouvement.",
+      },
+      {
+        en: 'Tests are run in simulation, mostly with simulated perception: the real YOLO detector was only tested closed-loop on 48 episodes.',
+        fr: "Les tests sont en simulation, surtout avec une perception simulée : le vrai YOLO n'a été testé en boucle que sur 48 épisodes.",
       },
     ],
     codeExcerpts: [],
@@ -468,121 +447,32 @@ export const INITIAL_PROJECTS: ProjectCaseStudy[] = [
     },
   },
   {
-    id: 'ppg-heart-rate-spo2-monitor',
+    id: 'mri-image-reconstruction',
     indexLabel: '02',
     title: {
-      en: 'OxyPouls (ESP32 · MAX30102 · OLED)',
-      fr: 'OxyPouls (ESP32 · MAX30102 · OLED)',
+      en: 'Lumbar Spine MRI Denoising via Residual Network (CHU Monastir)',
+      fr: "Débruitage d'IRM lombaires par réseau résiduel (CHU Monastir)",
     },
     category: [
-      { en: 'Biomedical Instrumentation', fr: 'Instrumentation Biomédicale' },
-      { en: 'Real-Time DSP', fr: 'Traitement du Signal' },
+      { en: 'Medical Imaging', fr: 'Imagerie Médicale' },
+      { en: 'Deep Learning · Internship', fr: 'Deep Learning · Stage CHU' },
     ],
     status: 'completed',
     shortDescription: {
-      en: 'ESP32 pulse oximeter reading a MAX30102 optical sensor (100 samples/s) and plotting a live 20 FPS PPG waveform, median-filtered BPM, and smoothed SpO2 on an SSD1306 OLED.',
-      fr: 'Oxymètre de pouls sur ESP32 reliant un capteur optique MAX30102 (100 éch./s) et un écran OLED SSD1306 : courbe PPG en direct à 20 FPS, fréquence cardiaque filtrée (médiane) et SpO2 lissée.',
+      en: 'Internship at the Radiology Department of CHU Fattouma Bourguiba (Monastir): Rician noise removal on T2 sagittal lumbar MRI with ResNetDenoiser (8 residual blocks, 592,065 parameters), achieving +7.66 dB PSNR (34.48 dB) and 0.943 SSIM on the test set.',
+      fr: "Projet de stage au service de radiologie du CHU Fattouma Bourguiba de Monastir : débruitage du bruit de Rice sur IRM lombaires T2 sagittales par réseau résiduel (ResNetDenoiser, 8 blocs résiduels, 592 065 paramètres), atteignant +7,66 dB de PSNR moyen (34,48 dB) et un SSIM de 0,943.",
     },
-    coverImage: PPG_OXIMETER_PHOTO_PATH,
+    coverImage: MRI_LUMBAR_SCREENSHOT_PATH,
     coverCaption: {
-      en: 'ESP32 + MAX30102 + SSD1306 OLED monitor displaying live PPG waveform, heart rate (FC: 75 BPM), and oxygen saturation (SpO2: 99%).',
-      fr: 'Prototype ESP32 + MAX30102 + OLED SSD1306 affichant la courbe PPG, la fréquence cardiaque (FC : 75 BPM) et la saturation en oxygène (SpO2 : 99 %).',
+      en: 'Anonymized web Medical DICOM Viewer comparing Original vs. ResNet 2D denoised sagittal lumbar MRI.',
+      fr: 'Interface web Viewer DICOM anonymisée comparant une coupe sagittale lombaire originale et sa version débruitée par ResNet 2D.',
     },
     coverIsIllustrative: false,
-    diagramType: 'ppg_oximeter',
+    diagramType: 'unet_mri',
+    architectureImage: MRI_ARCH_DIAGRAM_PATH,
     overview: {
-      en: 'Biomedical pulse oximeter prototype built on an ESP32. It measures pulse rate and blood oxygen from a finger placed on an optical sensor, then displays the live PPG waveform, heart rate, and SpO₂ in real time on a small OLED screen.',
-      fr: "Prototype biomédical d'oxymètre, embarqué sur ESP32. Il mesure le pouls et l'oxygène dans le sang à partir d'un doigt posé sur un capteur optique, puis affiche en temps réel le signal PPG, la fréquence cardiaque et la SpO₂ sur un petit écran OLED.",
-    },
-    architectureImage: PPG_ARCH_DIAGRAM_PATH,
-    architectureSummary: {
-      en: '',
-      fr: '',
-    },
-    architectureModules: [
-      {
-        name: { en: 'Measurement & Self-Test', fr: 'Mesure et auto-test' },
-        detail: {
-          en: 'The MAX30102 sends 100 samples per second to the ESP32 over I2C (400 kHz). The ESP32 tests it at startup and resets it if data stops for more than one second.',
-          fr: "Le capteur MAX30102 envoie 100 mesures par seconde à l'ESP32 par liaison I2C (400 kHz). L'ESP32 le teste au démarrage et le réinitialise si les données s'arrêtent plus d'une seconde.",
-        },
-      },
-      {
-        name: { en: 'Heart Rate & Oxygen Calculation', fr: "Calcul du pouls et de l'oxygène" },
-        detail: {
-          en: 'A finger is detected when the infrared signal reaches 10,000. The ESP32 then detects beats and computes heart rate (40 to 180 BPM) and SpO₂, smoothed for stability.',
-          fr: "Un doigt est détecté quand le signal infrarouge atteint 10 000. L'ESP32 repère alors les battements et calcule la fréquence cardiaque (de 40 à 180 BPM) et la SpO₂, lissées pour rester stables.",
-        },
-      },
-      {
-        name: { en: 'Real-Time Display', fr: 'Affichage en temps réel' },
-        detail: {
-          en: 'Refreshed 20 times per second, the OLED screen displays the PPG waveform, heart rate, and SpO₂. A small heart icon blinks on each beat.',
-          fr: "L'écran OLED, rafraîchi 20 fois par seconde, montre le signal PPG, la fréquence cardiaque et la SpO₂. Un petit cœur clignote à chaque battement.",
-        },
-      },
-    ],
-    tools: ['ESP32', 'C++', 'MAX30102', 'OLED SSD1306', 'I2C'],
-    mediaGallery: [],
-    evaluationMetrics: [
-      {
-        id: 'ppg-bus',
-        metric: { en: 'I2C Bus & Acquisition', fr: 'Bus I2C & Acquisition' },
-        definition: { en: 'Shared ESP32 GPIO 21/22 bus', fr: 'Bus partagé GPIO 21 (SDA) / GPIO 22 (SCL)' },
-        statusValue: { en: '400 kHz · 100 samples/s', fr: '400 kHz · 100 éch./s' },
-      },
-      {
-        id: 'ppg-hr',
-        metric: { en: 'Heart Rate (HR)', fr: 'Fréquence Cardiaque (FC)' },
-        definition: { en: 'Physiological gate 40–180 BPM', fr: 'Plage 40–180 BPM avec rejet de valeurs aberrantes' },
-        statusValue: { en: '7-beat median', fr: 'Médiane sur 7 battements' },
-      },
-      {
-        id: 'ppg-spo2',
-        metric: { en: 'SpO₂ Saturation', fr: 'Saturation SpO₂' },
-        definition: { en: 'Maxim algorithm over 4 s of signal, then smoothing', fr: 'Algorithme Maxim sur 4 s de signal, puis lissage' },
-        statusValue: { en: 'Updated / 1 s', fr: 'Mise à jour / 1 s' },
-      },
-      {
-        id: 'ppg-oled',
-        metric: { en: 'Display & Robustness', fr: 'Affichage & Robustesse' },
-        definition: { en: 'OLED refresh rate & fault watchdog', fr: 'Cadence OLED & détection coupure capteur' },
-        statusValue: { en: '20 FPS · Auto-recovery', fr: '20 FPS · Reprise >1 s' },
-      },
-    ],
-    codeExcerpts: [],
-    links: {
-      githubUrl: null,
-      demoUrl: null,
-      documentationUrl: null,
-    },
-  },
-  {
-    id: 'airguard-environmental-monitoring',
-    indexLabel: '03',
-    title: {
-      en: 'AirGuard — Wi-Fi & MQTT Indoor Air Quality Station (ESP32 · BME680)',
-      fr: "AirGuard — Station IoT de Qualité de l'Air (ESP32 · BME680 · MQTT)",
-    },
-    category: [
-      { en: 'IoT & MQTT', fr: 'IoT & MQTT' },
-      { en: 'Embedded Systems', fr: 'Systèmes Embarqués' },
-    ],
-    status: 'completed',
-    shortDescription: {
-      en: 'Connected ESP32 + BME680 (Bosch BSEC2) indoor air quality station measuring temperature, humidity, pressure, and air quality (IAQ / eCO₂), with an onboard HTTP web page and MQTT publishing to Mosquitto.',
-      fr: "Station IoT ESP32 + BME680 (Bosch BSEC2) mesurant température, humidité, pression et qualité de l'air (IAQ / CO₂ eq.), avec page web hébergée sur la carte (HTTP) et publication MQTT sur Mosquitto.",
-    },
-    coverImage: AIRGUARD_SCREENSHOT_PATH,
-    coverCaption: {
-      en: 'AirGuard web dashboard hosted on the ESP32 displaying live readings (24.2 °C, 60% RH, 549 ppm eCO₂ · Bonne).',
-      fr: "Tableau de bord web AirGuard hébergé sur l'ESP32 affichant les mesures en direct (24,2 °C, humidité 60 %, 549 ppm CO₂ eq. · Bonne).",
-    },
-    coverIsIllustrative: false,
-    architectureImage: AIRGUARD_ARCH_DIAGRAM_PATH,
-    overview: {
-      en: 'Connected indoor air quality monitoring station pairing an ESP32 and a BME680 environmental sensor over I2C with the Bosch BSEC2 library. Measurements are displayed live on a web page hosted directly on the board (HTTP) and published every 5 s over Wi-Fi to a Mosquitto MQTT broker.',
-      fr: "Station connectée de surveillance de la qualité de l'air intérieur associant un ESP32 et un capteur environnemental BME680 sur bus I2C, avec la bibliothèque Bosch BSEC2. Les mesures sont affichées en direct sur une page web hébergée sur la carte (HTTP) et publiées toutes les 5 s en Wi-Fi sur un broker MQTT Mosquitto.",
+      en: 'Internship project carried out at the Radiology Department of CHU Fattouma Bourguiba in Monastir (July–August 2026). A lumbar MRI exam lasts 10 to 20 minutes: a shorter acquisition produces more noise, which hides fine anatomical details and hinders diagnosis.\n\nThe objective is to recover a clean image from a noisy one using a 2D residual network (ResNetDenoiser) trained on T2 sagittal DICOM MRIs following a CRISP-DM workflow.',
+      fr: "Projet de stage réalisé au service de radiologie du CHU Fattouma Bourguiba de Monastir (juillet à août 2026). Un examen IRM lombaire dure 10 à 20 minutes : une acquisition plus courte donne plus de bruit, ce qui masque les détails fins et gêne le diagnostic.\n\nL'objectif est de retrouver une image nette à partir d'une image bruitée à l'aide d'un réseau résiduel 2D (ResNetDenoiser) entraîné sur des IRM T2 sagittales au format DICOM selon une démarche CRISP-DM.",
     },
     architectureSummary: {
       en: '',
@@ -590,94 +480,95 @@ export const INITIAL_PROJECTS: ProjectCaseStudy[] = [
     },
     architectureModules: [
       {
-        name: { en: 'ESP32 + BME680 Node', fr: 'Nœud ESP32 + BME680' },
+        name: { en: 'Data', fr: 'Les données' },
         detail: {
-          en: 'BME680 sensor interfaced over I2C with an ESP32 to measure temperature, humidity, pressure, and volatile organic compounds (VOC). The Bosch BSEC2 library derives the indoor air quality index (IAQ) and equivalent CO₂ every 3 s.',
-          fr: "Capteur BME680 interfacé en I2C sur ESP32 pour mesurer la température, l'humidité, la pression et les composés organiques volatils (COV). La bibliothèque Bosch BSEC2 en déduit l'indice de qualité de l'air (IAQ) et le CO₂ équivalent toutes les 3 s.",
+          en: '29 patients, 474 T2 sagittal DICOM MRI slices, and 451 valid pairs. Patient-level split: 5 test patients and 24 patients in 5-fold cross-validation.',
+          fr: '29 patients, 474 coupes IRM T2 sagittales au format DICOM et 451 paires valides. Découpage par patient : 5 patients de test et 24 en validation croisée à 5 folds.',
         },
       },
       {
-        name: { en: 'Wi-Fi and MQTT Transmission', fr: 'Transmission Wi-Fi et MQTT' },
+        name: { en: 'Synthetic Noise', fr: 'Le bruit synthétique' },
         detail: {
-          en: 'Publishes measurements every 5 s to the Mosquitto broker, along with board connection status (MQTT Last Will).',
-          fr: "Publie les mesures toutes les 5 s sur le broker Mosquitto, ainsi que l'état de connexion de la carte (testament MQTT).",
+          en: 'Rician noise M = √((A + nᵣ)² + nᵢ²) added strictly to the anatomical region of clean slices, with σ = k · μ_signal and k from 0.053 to 0.348.',
+          fr: 'Bruit de Rice M = √((A + nᵣ)² + nᵢ²) ajouté sur la zone anatomique des images propres, avec σ = k · μ_signal et k de 0,053 à 0,348.',
         },
       },
     ],
-    tools: [
-      'ESP32',
-      'BME680',
-      'I2C',
-      'Wi-Fi',
-      'MQTT',
-      { en: 'Web Interface', fr: 'Interface Web' },
-    ],
+    tools: ['Python', 'PyTorch', 'DICOM', 'pydicom', 'NumPy', 'MLflow', 'CRISP-DM'],
     mediaGallery: [
       {
-        id: 'airguard-dashboard-capture',
+        id: 'mri-resnet-test-example',
         type: 'image',
         title: {
-          en: 'AirGuard Live Web Dashboard',
-          fr: 'Interface Web Temps Réel AirGuard',
+          en: 'Test Set Example (k = 0.28)',
+          fr: 'Exemple sur le jeu de test (k = 0,28)',
         },
         caption: {
-          en: 'Live readings on the ESP32 web page: 24.2 °C, 60% relative humidity, atmospheric pressure, and 549 ppm eCO₂ (Bonne).',
-          fr: "Mesures en direct sur la page web de l'ESP32 : 24,2 °C, 60 % humidité relative, pression atmosphérique et 549 ppm CO₂ eq. (Bonne).",
+          en: 'Noisy input, ResNetDenoiser output, clean reference, and absolute error map on a held-out test slice.',
+          fr: "Image bruitée, image débruitée par ResNetDenoiser, référence propre et carte d'erreur absolue sur une coupe du jeu de test.",
         },
-        src: AIRGUARD_SCREENSHOT_PATH,
-        slotTag: { en: 'Live Dashboard', fr: 'Interface temps réel' },
-      },
-      {
-        id: 'airguard-hardware-breadboard',
-        type: 'image',
-        title: {
-          en: 'ESP32 & BME680 Hardware Node',
-          fr: 'Montage Matériel ESP32 & BME680',
-        },
-        caption: {
-          en: 'ESP32 wired over I2C to the BME680 sensor module on breadboard.',
-          fr: 'Carte ESP32 reliée en I2C au capteur BME680 sur breadboard.',
-        },
-        src: AIRGUARD_HARDWARE_PATH,
-        slotTag: { en: 'Hardware Prototype', fr: 'Prototype matériel' },
+        src: MRI_TEST_EXAMPLE_PATH,
+        slotTag: { en: 'Jeu de test (k = 0,28)', fr: 'Jeu de test (k = 0,28)' },
       },
     ],
+    evaluationNotes: {
+      en: 'Measured on 71 analyzed test slices (5 held-out patients), alongside the 5-fold test average.',
+      fr: 'Mesures réalisées sur 71 coupes analysées du jeu de test (5 patients indépendants), complétées par la moyenne des 5 folds en test.',
+    },
     evaluationMetrics: [
       {
-        id: 'ag-low-power',
-        metric: { en: 'Low power', fr: 'Basse consommation' },
+        id: 'mri-psnr',
+        metric: { en: 'Mean PSNR', fr: 'PSNR moyen' },
         definition: {
-          en: 'CPU runs at 80 MHz and Wi-Fi enters modem sleep between exchanges.',
-          fr: 'Le processeur tourne à 80 MHz et le Wi-Fi est en mode veille (modem sleep) entre deux échanges.',
+          en: 'from 26.82 to 34.48 dB (71 analyzed slices)',
+          fr: 'de 26,82 à 34,48 dB (71 coupes analysées)',
         },
-        statusValue: { en: '80 MHz · Modem sleep', fr: '80 MHz · Modem sleep' },
+        statusValue: { en: '+7.66 dB', fr: '+7,66 dB' },
       },
       {
-        id: 'ag-temp-hum-comp',
-        metric: { en: 'Temp. & humidity compensation', fr: 'Compensation T° & humidité' },
+        id: 'mri-ssim',
+        metric: { en: 'Mean SSIM', fr: 'SSIM moyen' },
         definition: {
-          en: 'Bosch BSEC2 compensates sensor self-heating to report true ambient temperature and humidity.',
-          fr: "La bibliothèque Bosch BSEC2 corrige l'échauffement propre du capteur, pour donner la vraie température et la vraie humidité de la salle.",
+          en: 'versus 0.792 before denoising',
+          fr: 'contre 0,792 avant débruitage',
         },
-        statusValue: { en: 'Bosch BSEC2', fr: 'Bosch BSEC2' },
+        statusValue: { en: '0.943', fr: '0,943' },
       },
       {
-        id: 'ag-gas-comp',
-        metric: { en: 'Gas measurement compensation', fr: 'Compensation de la mesure de gaz' },
+        id: 'mri-l1',
+        metric: { en: 'L1 Error', fr: 'Erreur L1' },
         definition: {
-          en: 'Gas readings are compensated for temperature and humidity so IAQ reflects pollutants rather than room humidity.',
-          fr: "La mesure de gaz est corrigée selon la température et l'humidité, pour que l'indice IAQ reflète les polluants et non l'humidité de la salle.",
+          en: 'reduction relative to noisy input',
+          fr: "par rapport à l'image bruitée",
         },
-        statusValue: { en: 'IAQ compensé', fr: 'IAQ compensé' },
+        statusValue: { en: '-60%', fr: '-60 %' },
       },
       {
-        id: 'ag-freertos',
-        metric: { en: 'FreeRTOS multitasking', fr: 'Multitâche FreeRTOS' },
+        id: 'mri-5fold',
+        metric: { en: 'Test, 5-fold mean', fr: 'Test, moyenne des 5 folds' },
         definition: {
-          en: 'MQTT publishing runs in a separate task linked by a single-slot queue: a network drop never blocks sensing or the web page.',
-          fr: "L'envoi MQTT tourne dans une tâche séparée, reliée par une file d'une seule mesure : une coupure réseau ne bloque jamais la mesure ni la page web.",
+          en: 'mean ± std across the 5 cross-validation folds',
+          fr: 'moyenne ± écart-type sur les 5 folds',
         },
-        statusValue: { en: 'Tâche MQTT · File ×1', fr: 'Tâche MQTT · File ×1' },
+        statusValue: {
+          en: 'PSNR 34.13 ± 0.19 dB · SSIM 0.9408 ± 0.0024',
+          fr: 'PSNR 34,13 ± 0,19 dB · SSIM 0,9408 ± 0,0024',
+        },
+      },
+    ],
+    lessonsHeading: { en: 'Limits', fr: 'Limites' },
+    lessonsAndFutureWork: [
+      {
+        en: 'Slight blurring on edges and fine structures.',
+        fr: 'Léger flou sur les contours et les structures fines.',
+      },
+      {
+        en: 'Synthetic noise, not a real fast MRI acquisition.',
+        fr: "Bruit synthétique, pas d'acquisition rapide réelle.",
+      },
+      {
+        en: 'No evaluation by a radiologist.',
+        fr: "Pas d'évaluation par un radiologue.",
       },
     ],
     codeExcerpts: [],
@@ -689,7 +580,7 @@ export const INITIAL_PROJECTS: ProjectCaseStudy[] = [
   },
   {
     id: 'ai-drone-wildfire-tomato-diseases',
-    indexLabel: '04',
+    indexLabel: '03',
     title: {
       en: 'Simulated AI Drone — Wildfire Detection & Tomato Disease Classification',
       fr: "Drone IA Simulé — Détection d'Incendies & Maladies de la Tomate",
@@ -935,140 +826,8 @@ export const INITIAL_PROJECTS: ProjectCaseStudy[] = [
     },
   },
   {
-    id: 'mri-image-reconstruction',
-    indexLabel: '05',
-    title: {
-      en: 'Lumbar Spine MRI Denoising via Residual Network (CHU Monastir)',
-      fr: "Débruitage d'IRM lombaires par réseau résiduel (CHU Monastir)",
-    },
-    category: [
-      { en: 'Medical Imaging', fr: 'Imagerie Médicale' },
-      { en: 'Deep Learning · Internship', fr: 'Deep Learning · Stage CHU' },
-    ],
-    status: 'completed',
-    shortDescription: {
-      en: 'Internship at the Radiology Department of CHU Fattouma Bourguiba (Monastir): Rician noise removal on T2 sagittal lumbar MRI with ResNetDenoiser (8 residual blocks, 592,065 parameters), achieving +7.66 dB PSNR (34.48 dB) and 0.943 SSIM on the test set.',
-      fr: "Projet de stage au service de radiologie du CHU Fattouma Bourguiba de Monastir : débruitage du bruit de Rice sur IRM lombaires T2 sagittales par réseau résiduel (ResNetDenoiser, 8 blocs résiduels, 592 065 paramètres), atteignant +7,66 dB de PSNR moyen (34,48 dB) et un SSIM de 0,943.",
-    },
-    coverImage: MRI_LUMBAR_SCREENSHOT_PATH,
-    coverCaption: {
-      en: 'Anonymized web Medical DICOM Viewer comparing Original vs. ResNet 2D denoised sagittal lumbar MRI.',
-      fr: 'Interface web Viewer DICOM anonymisée comparant une coupe sagittale lombaire originale et sa version débruitée par ResNet 2D.',
-    },
-    coverIsIllustrative: false,
-    diagramType: 'unet_mri',
-    architectureImage: MRI_ARCH_DIAGRAM_PATH,
-    overview: {
-      en: 'Internship project carried out at the Radiology Department of CHU Fattouma Bourguiba in Monastir (July–August 2026). A lumbar MRI exam lasts 10 to 20 minutes: a shorter acquisition produces more noise, which hides fine anatomical details and hinders diagnosis.\n\nThe objective is to recover a clean image from a noisy one using a 2D residual network (ResNetDenoiser) trained on T2 sagittal DICOM MRIs following a CRISP-DM workflow.',
-      fr: "Projet de stage réalisé au service de radiologie du CHU Fattouma Bourguiba de Monastir (juillet à août 2026). Un examen IRM lombaire dure 10 à 20 minutes : une acquisition plus courte donne plus de bruit, ce qui masque les détails fins et gêne le diagnostic.\n\nL'objectif est de retrouver une image nette à partir d'une image bruitée à l'aide d'un réseau résiduel 2D (ResNetDenoiser) entraîné sur des IRM T2 sagittales au format DICOM selon une démarche CRISP-DM.",
-    },
-    architectureSummary: {
-      en: '',
-      fr: '',
-    },
-    architectureModules: [
-      {
-        name: { en: 'Data', fr: 'Les données' },
-        detail: {
-          en: '29 patients, 474 T2 sagittal DICOM MRI slices, and 451 valid pairs. Patient-level split: 5 test patients and 24 patients in 5-fold cross-validation.',
-          fr: '29 patients, 474 coupes IRM T2 sagittales au format DICOM et 451 paires valides. Découpage par patient : 5 patients de test et 24 en validation croisée à 5 folds.',
-        },
-      },
-      {
-        name: { en: 'Synthetic Noise', fr: 'Le bruit synthétique' },
-        detail: {
-          en: 'Rician noise M = √((A + nᵣ)² + nᵢ²) added strictly to the anatomical region of clean slices, with σ = k · μ_signal and k from 0.053 to 0.348.',
-          fr: 'Bruit de Rice M = √((A + nᵣ)² + nᵢ²) ajouté sur la zone anatomique des images propres, avec σ = k · μ_signal et k de 0,053 à 0,348.',
-        },
-      },
-    ],
-    tools: ['Python', 'PyTorch', 'DICOM', 'pydicom', 'NumPy', 'MLflow', 'CRISP-DM'],
-    mediaGallery: [
-      {
-        id: 'mri-resnet-test-example',
-        type: 'image',
-        title: {
-          en: 'Test Set Example (k = 0.28)',
-          fr: 'Exemple sur le jeu de test (k = 0,28)',
-        },
-        caption: {
-          en: 'Noisy input, ResNetDenoiser output, clean reference, and absolute error map on a held-out test slice.',
-          fr: "Image bruitée, image débruitée par ResNetDenoiser, référence propre et carte d'erreur absolue sur une coupe du jeu de test.",
-        },
-        src: MRI_TEST_EXAMPLE_PATH,
-        slotTag: { en: 'Jeu de test (k = 0,28)', fr: 'Jeu de test (k = 0,28)' },
-      },
-    ],
-    evaluationNotes: {
-      en: 'Measured on 71 analyzed test slices (5 held-out patients), alongside the 5-fold test average.',
-      fr: 'Mesures réalisées sur 71 coupes analysées du jeu de test (5 patients indépendants), complétées par la moyenne des 5 folds en test.',
-    },
-    evaluationMetrics: [
-      {
-        id: 'mri-psnr',
-        metric: { en: 'Mean PSNR', fr: 'PSNR moyen' },
-        definition: {
-          en: 'from 26.82 to 34.48 dB (71 analyzed slices)',
-          fr: 'de 26,82 à 34,48 dB (71 coupes analysées)',
-        },
-        statusValue: { en: '+7.66 dB', fr: '+7,66 dB' },
-      },
-      {
-        id: 'mri-ssim',
-        metric: { en: 'Mean SSIM', fr: 'SSIM moyen' },
-        definition: {
-          en: 'versus 0.792 before denoising',
-          fr: 'contre 0,792 avant débruitage',
-        },
-        statusValue: { en: '0.943', fr: '0,943' },
-      },
-      {
-        id: 'mri-l1',
-        metric: { en: 'L1 Error', fr: 'Erreur L1' },
-        definition: {
-          en: 'reduction relative to noisy input',
-          fr: "par rapport à l'image bruitée",
-        },
-        statusValue: { en: '-60%', fr: '-60 %' },
-      },
-      {
-        id: 'mri-5fold',
-        metric: { en: 'Test, 5-fold mean', fr: 'Test, moyenne des 5 folds' },
-        definition: {
-          en: 'mean ± std across the 5 cross-validation folds',
-          fr: 'moyenne ± écart-type sur les 5 folds',
-        },
-        statusValue: {
-          en: 'PSNR 34.13 ± 0.19 dB · SSIM 0.9408 ± 0.0024',
-          fr: 'PSNR 34,13 ± 0,19 dB · SSIM 0,9408 ± 0,0024',
-        },
-      },
-    ],
-    lessonsHeading: { en: 'Limits', fr: 'Limites' },
-    lessonsAndFutureWork: [
-      {
-        en: 'Slight blurring on edges and fine structures.',
-        fr: 'Léger flou sur les contours et les structures fines.',
-      },
-      {
-        en: 'Synthetic noise, not a real fast MRI acquisition.',
-        fr: "Bruit synthétique, pas d'acquisition rapide réelle.",
-      },
-      {
-        en: 'No evaluation by a radiologist.',
-        fr: "Pas d'évaluation par un radiologue.",
-      },
-    ],
-    codeExcerpts: [],
-    links: {
-      githubUrl: null,
-      demoUrl: null,
-      documentationUrl: null,
-    },
-  },
-  {
     id: 'ros2-autonomous-collection-robot',
-    indexLabel: '06',
+    indexLabel: '04',
     title: {
       en: 'Autonomous Mobile Object Collection Robot (ROS 2 Jazzy · Nav2 · YOLO11 · UR5e)',
       fr: "Robot Mobile Autonome de Collecte d'Objets (ROS 2 Jazzy · Nav2 · YOLO11 · UR5e)",
@@ -1215,119 +974,360 @@ export const INITIAL_PROJECTS: ProjectCaseStudy[] = [
     },
   },
   {
-    id: 'flexdrive-autonomous-simulation',
-    indexLabel: '07',
+    id: 'airguard-environmental-monitoring',
+    indexLabel: '05',
     title: {
-      en: 'FlexDrive — Adaptive 3-Tier Multimodal AI for Autonomous Driving (CARLA)',
-      fr: 'FlexDrive — Architecture IA Multimodale à 3 Niveaux pour Véhicule Autonome (CARLA)',
+      en: 'AirGuard — Wi-Fi & MQTT Indoor Air Quality Station (ESP32 · BME680)',
+      fr: "AirGuard — Station IoT de Qualité de l'Air (ESP32 · BME680 · MQTT)",
     },
     category: [
-      { en: 'Autonomous Driving', fr: 'Véhicule Autonome' },
-      { en: 'Multimodal VLM · PAC · Safety', fr: 'VLM Multimodal · PAC · Sûreté' },
+      { en: 'IoT & MQTT', fr: 'IoT & MQTT' },
+      { en: 'Embedded Systems', fr: 'Systèmes Embarqués' },
     ],
     status: 'completed',
     shortDescription: {
-      en: 'Flagship CARLA 0.9.16 architecture uniting 20 Hz ECO control (PID + Pure Pursuit), an independent RSS safety veto, a PAC-calibrated risk trigger (114/115 hazards covered on eval_1), SMART planning (2.6× fewer vetoes in final evaluation), and a 4-bit LoRA Qwen3-VL-2B agent.',
-      fr: "Projet le plus avancé, validé en boucle fermée sous CARLA 0.9.16 : conduite ECO à 20 Hz (PID + Pure Pursuit), veto physique RSS indépendant de l'IA, déclencheur calibré PAC (114/115 dangers couverts sur eval_1), planificateur SMART (vetos divisés par 2,6 en évaluation finale) et agent Qwen3-VL-2B LoRA 4-bit.",
+      en: 'Connected ESP32 + BME680 (Bosch BSEC2) indoor air quality station measuring temperature, humidity, pressure, and air quality (IAQ / eCO₂), with an onboard HTTP web page and MQTT publishing to Mosquitto.',
+      fr: "Station IoT ESP32 + BME680 (Bosch BSEC2) mesurant température, humidité, pression et qualité de l'air (IAQ / CO₂ eq.), avec page web hébergée sur la carte (HTTP) et publication MQTT sur Mosquitto.",
     },
-    coverVideo: FLEXDRIVE_VIDEO_PATH,
+    coverImage: AIRGUARD_SCREENSHOT_PATH,
     coverCaption: {
-      en: 'FlexDrive real-time telemetry in Rerun on CARLA 0.9.16 (Town10HD, Tesla Model 3): YOLO26n perception, 3D trajectory, ECO/SMART/COMPLEX HUD, PAC score, and RSS/DRAC envelopes.',
-      fr: 'Visualisation temps réel FlexDrive sous Rerun dans CARLA 0.9.16 (Town10HD, Tesla Model 3) : perception YOLO26n, trajectoire 3D, HUD ECO/SMART/COMPLEX, score PAC et marges RSS/DRAC.',
+      en: 'AirGuard web dashboard hosted on the ESP32 displaying live readings (24.2 °C, 60% RH, 549 ppm eCO₂ · Bonne).',
+      fr: "Tableau de bord web AirGuard hébergé sur l'ESP32 affichant les mesures en direct (24,2 °C, humidité 60 %, 549 ppm CO₂ eq. · Bonne).",
     },
     coverIsIllustrative: false,
-    diagramType: 'flexdrive_3tier',
-    architectureImage: FLEXDRIVE_ARCH_DIAGRAM_PATH,
+    architectureImage: AIRGUARD_ARCH_DIAGRAM_PATH,
     overview: {
-      en: 'Vision-Language Models (VLMs) understand road scenes well, but they are too slow and too heavy to drive a car continuously. Classical methods are fast, but they do not understand scene context.\n\nFlexDrive combines both. Fast modules drive continuously, and the VLM is only called when the situation becomes risky. An emergency braking layer, independent of the VLM, always remains active. The system is developed and tested in the CARLA simulator.',
-      fr: "Les modèles de vision et de langage (VLM) comprennent bien une scène de route, mais ils sont trop lents et trop lourds pour piloter une voiture en continu. Les méthodes classiques sont rapides, mais elles ne comprennent pas le contexte de la scène.\n\nFlexDrive combine les deux. Des blocs rapides conduisent en permanence, et le VLM n'est appelé que lorsque la situation devient risquée. Un freinage d'urgence, indépendant du VLM, reste toujours actif. Le système est développé et testé dans le simulateur CARLA.",
+      en: 'Connected indoor air quality monitoring station pairing an ESP32 and a BME680 environmental sensor over I2C with the Bosch BSEC2 library. Measurements are displayed live on a web page hosted directly on the board (HTTP) and published every 5 s over Wi-Fi to a Mosquitto MQTT broker.',
+      fr: "Station connectée de surveillance de la qualité de l'air intérieur associant un ESP32 et un capteur environnemental BME680 sur bus I2C, avec la bibliothèque Bosch BSEC2. Les mesures sont affichées en direct sur une page web hébergée sur la carte (HTTP) et publiées toutes les 5 s en Wi-Fi sur un broker MQTT Mosquitto.",
     },
     architectureSummary: {
       en: '',
       fr: '',
     },
-    architectureModules: [],
-    tools: ['CARLA 0.9.16', 'Python', 'PyTorch', 'Qwen3-VL-2B (LoRA 4-bit)', 'YOLO26n', 'Kalman', 'GBDT / PAC', 'PID & Pure Pursuit', 'Rerun'],
-    mediaGallery: [],
-    evaluationNotes: {
-      en: "Evaluated on disjoint-seed splits, including 2 out-of-distribution families, then on 128 fresh episodes against an equal-budget random baseline. The PAC guarantee holds on eval_1. SMART reduces vetoes from 141 to 37 on eval_1 and from 74 to 28 in the final evaluation. The agent's gain over the random baseline is not proven: collision analysis shows that STOP caps speed at 30% instead of stopping the car.",
-      fr: "Évalué sur des jeux à graines disjointes, dont 2 familles hors distribution, puis sur 128 épisodes neufs face à un témoin aléatoire de même budget. La garantie PAC est vérifiée sur eval_1. SMART réduit les vetos de 141 à 37 sur eval_1 et de 74 à 28 sur l'évaluation finale. Le gain de l'agent face au hasard n'est pas démontré : l'analyse des collisions indique que STOP limite la vitesse à 30 % au lieu d'arrêter la voiture.",
-    },
-    evaluationMetrics: [
+    architectureModules: [
       {
-        id: 'flex-pac-eval1',
-        metric: { en: 'Hazards detected in time', fr: 'Dangers détectés à temps' },
-        definition: {
-          en: 'anticipable hazards (eval_1 · final)',
-          fr: 'dangers anticipables (eval_1 · final)',
-        },
-        statusValue: {
-          en: '114 / 115 (99.1%) · 98.2%',
-          fr: '114 / 115 (99,1 %) · 98,2 %',
+        name: { en: 'ESP32 + BME680 Node', fr: 'Nœud ESP32 + BME680' },
+        detail: {
+          en: 'BME680 sensor interfaced over I2C with an ESP32 to measure temperature, humidity, pressure, and volatile organic compounds (VOC). The Bosch BSEC2 library derives the indoor air quality index (IAQ) and equivalent CO₂ every 3 s.',
+          fr: "Capteur BME680 interfacé en I2C sur ESP32 pour mesurer la température, l'humidité, la pression et les composés organiques volatils (COV). La bibliothèque Bosch BSEC2 en déduit l'indice de qualité de l'air (IAQ) et le CO₂ équivalent toutes les 3 s.",
         },
       },
       {
-        id: 'flex-alert-lead',
-        metric: { en: 'Alert lead time', fr: "Avance de l'alerte" },
-        definition: {
-          en: 'median, before emergency braking (eval_1)',
-          fr: "médiane, avant le freinage d'urgence (eval_1)",
+        name: { en: 'Wi-Fi and MQTT Transmission', fr: 'Transmission Wi-Fi et MQTT' },
+        detail: {
+          en: 'Publishes measurements every 5 s to the Mosquitto broker, along with board connection status (MQTT Last Will).',
+          fr: "Publie les mesures toutes les 5 s sur le broker Mosquitto, ainsi que l'état de connexion de la carte (testament MQTT).",
         },
-        statusValue: { en: '2.4 s', fr: '2,4 s' },
-      },
-      {
-        id: 'flex-pac-ood',
-        metric: { en: 'Unseen situations', fr: 'Situations jamais vues' },
-        definition: {
-          en: 'occluded pedestrian, degraded intersection (eval_2)',
-          fr: 'piéton caché, croisement dégradé (eval_2)',
-        },
-        statusValue: { en: '16 / 17 (94.1%)', fr: '16 / 17 (94,1 %)' },
-      },
-      {
-        id: 'flex-smart-veto',
-        metric: { en: 'Emergency vetoes with SMART', fr: "Freinages d'urgence avec SMART" },
-        definition: {
-          en: 'eval_1, then final evaluation',
-          fr: 'eval_1, puis évaluation finale',
-        },
-        statusValue: {
-          en: '141 → 37 (÷3.8) · 74 → 28 (÷2.6)',
-          fr: '141 → 37 (÷ 3,8) · 74 → 28 (÷ 2,6)',
-        },
-      },
-      {
-        id: 'flex-vlm',
-        metric: { en: 'Qwen3-VL-2B Agent (LoRA 4-bit)', fr: 'Agent Qwen3-VL-2B (LoRA 4-bit)' },
-        definition: {
-          en: 'STOP recall, median latency, 0 invalid outputs',
-          fr: 'rappel STOP, latence médiane, 0 sortie invalide',
-        },
-        statusValue: { en: '0.81 · 411 ms', fr: '0,81 · 411 ms' },
-      },
-      {
-        id: 'flex-eco-ctrl',
-        metric: { en: 'Control & trajectory (20 Hz)', fr: 'Commande & trajectoire (20 Hz)' },
-        definition: {
-          en: 'PID (ITAE -13%) and Pure Pursuit (mean lateral error)',
-          fr: 'PID (ITAE -13 %) et Pure Pursuit (écart latéral moy.)',
-        },
-        statusValue: { en: '8.8 cm', fr: '8,8 cm' },
       },
     ],
-    lessonsHeading: { en: 'Limits', fr: 'Limites' },
-    lessonsAndFutureWork: [
+    tools: [
+      'ESP32',
+      'BME680',
+      'I2C',
+      'Wi-Fi',
+      'MQTT',
+      { en: 'Web Interface', fr: 'Interface Web' },
+    ],
+    mediaGallery: [
       {
-        en: "STOP limits speed to 30% instead of stopping the car, and the agent's gain over a random baseline is not proven.",
-        fr: "STOP limite la vitesse à 30 % au lieu d'arrêter la voiture, et le gain de l'agent face au hasard n'est pas démontré.",
+        id: 'airguard-dashboard-capture',
+        type: 'image',
+        title: {
+          en: 'AirGuard Live Web Dashboard',
+          fr: 'Interface Web Temps Réel AirGuard',
+        },
+        caption: {
+          en: 'Live readings on the ESP32 web page: 24.2 °C, 60% relative humidity, atmospheric pressure, and 549 ppm eCO₂ (Bonne).',
+          fr: "Mesures en direct sur la page web de l'ESP32 : 24,2 °C, 60 % humidité relative, pression atmosphérique et 549 ppm CO₂ eq. (Bonne).",
+        },
+        src: AIRGUARD_SCREENSHOT_PATH,
+        slotTag: { en: 'Live Dashboard', fr: 'Interface temps réel' },
       },
       {
-        en: 'The agent only sees one frame at a time, so it cannot perceive motion.',
-        fr: "L'agent ne voit qu'une image à la fois, donc pas le mouvement.",
+        id: 'airguard-hardware-breadboard',
+        type: 'image',
+        title: {
+          en: 'ESP32 & BME680 Hardware Node',
+          fr: 'Montage Matériel ESP32 & BME680',
+        },
+        caption: {
+          en: 'ESP32 wired over I2C to the BME680 sensor module on breadboard.',
+          fr: 'Carte ESP32 reliée en I2C au capteur BME680 sur breadboard.',
+        },
+        src: AIRGUARD_HARDWARE_PATH,
+        slotTag: { en: 'Hardware Prototype', fr: 'Prototype matériel' },
+      },
+    ],
+    evaluationMetrics: [
+      {
+        id: 'ag-low-power',
+        metric: { en: 'Low power', fr: 'Basse consommation' },
+        definition: {
+          en: 'CPU runs at 80 MHz and Wi-Fi enters modem sleep between exchanges.',
+          fr: 'Le processeur tourne à 80 MHz et le Wi-Fi est en mode veille (modem sleep) entre deux échanges.',
+        },
+        statusValue: { en: '80 MHz · Modem sleep', fr: '80 MHz · Modem sleep' },
       },
       {
-        en: 'Tests are run in simulation, mostly with simulated perception: the real YOLO detector was only tested closed-loop on 48 episodes.',
-        fr: "Les tests sont en simulation, surtout avec une perception simulée : le vrai YOLO n'a été testé en boucle que sur 48 épisodes.",
+        id: 'ag-temp-hum-comp',
+        metric: { en: 'Temp. & humidity compensation', fr: 'Compensation T° & humidité' },
+        definition: {
+          en: 'Bosch BSEC2 compensates sensor self-heating to report true ambient temperature and humidity.',
+          fr: "La bibliothèque Bosch BSEC2 corrige l'échauffement propre du capteur, pour donner la vraie température et la vraie humidité de la salle.",
+        },
+        statusValue: { en: 'Bosch BSEC2', fr: 'Bosch BSEC2' },
+      },
+      {
+        id: 'ag-gas-comp',
+        metric: { en: 'Gas measurement compensation', fr: 'Compensation de la mesure de gaz' },
+        definition: {
+          en: 'Gas readings are compensated for temperature and humidity so IAQ reflects pollutants rather than room humidity.',
+          fr: "La mesure de gaz est corrigée selon la température et l'humidité, pour que l'indice IAQ reflète les polluants et non l'humidité de la salle.",
+        },
+        statusValue: { en: 'IAQ compensé', fr: 'IAQ compensé' },
+      },
+      {
+        id: 'ag-freertos',
+        metric: { en: 'FreeRTOS multitasking', fr: 'Multitâche FreeRTOS' },
+        definition: {
+          en: 'MQTT publishing runs in a separate task linked by a single-slot queue: a network drop never blocks sensing or the web page.',
+          fr: "L'envoi MQTT tourne dans une tâche séparée, reliée par une file d'une seule mesure : une coupure réseau ne bloque jamais la mesure ni la page web.",
+        },
+        statusValue: { en: 'Tâche MQTT · File ×1', fr: 'Tâche MQTT · File ×1' },
+      },
+    ],
+    codeExcerpts: [],
+    links: {
+      githubUrl: null,
+      demoUrl: null,
+      documentationUrl: null,
+    },
+  },
+  {
+    id: 'ppg-heart-rate-spo2-monitor',
+    indexLabel: '06',
+    title: {
+      en: 'OxyPouls (ESP32 · MAX30102 · OLED)',
+      fr: 'OxyPouls (ESP32 · MAX30102 · OLED)',
+    },
+    category: [
+      { en: 'Biomedical Instrumentation', fr: 'Instrumentation Biomédicale' },
+      { en: 'Real-Time DSP', fr: 'Traitement du Signal' },
+    ],
+    status: 'completed',
+    shortDescription: {
+      en: 'ESP32 pulse oximeter reading a MAX30102 optical sensor (100 samples/s) and plotting a live 20 FPS PPG waveform, median-filtered BPM, and smoothed SpO2 on an SSD1306 OLED.',
+      fr: 'Oxymètre de pouls sur ESP32 reliant un capteur optique MAX30102 (100 éch./s) et un écran OLED SSD1306 : courbe PPG en direct à 20 FPS, fréquence cardiaque filtrée (médiane) et SpO2 lissée.',
+    },
+    coverImage: PPG_OXIMETER_PHOTO_PATH,
+    coverCaption: {
+      en: 'ESP32 + MAX30102 + SSD1306 OLED monitor displaying live PPG waveform, heart rate (FC: 75 BPM), and oxygen saturation (SpO2: 99%).',
+      fr: 'Prototype ESP32 + MAX30102 + OLED SSD1306 affichant la courbe PPG, la fréquence cardiaque (FC : 75 BPM) et la saturation en oxygène (SpO2 : 99 %).',
+    },
+    coverIsIllustrative: false,
+    diagramType: 'ppg_oximeter',
+    overview: {
+      en: 'Biomedical pulse oximeter prototype built on an ESP32. It measures pulse rate and blood oxygen from a finger placed on an optical sensor, then displays the live PPG waveform, heart rate, and SpO₂ in real time on a small OLED screen.',
+      fr: "Prototype biomédical d'oxymètre, embarqué sur ESP32. Il mesure le pouls et l'oxygène dans le sang à partir d'un doigt posé sur un capteur optique, puis affiche en temps réel le signal PPG, la fréquence cardiaque et la SpO₂ sur un petit écran OLED.",
+    },
+    architectureImage: PPG_ARCH_DIAGRAM_PATH,
+    architectureSummary: {
+      en: '',
+      fr: '',
+    },
+    architectureModules: [
+      {
+        name: { en: 'Measurement & Self-Test', fr: 'Mesure et auto-test' },
+        detail: {
+          en: 'The MAX30102 sends 100 samples per second to the ESP32 over I2C (400 kHz). The ESP32 tests it at startup and resets it if data stops for more than one second.',
+          fr: "Le capteur MAX30102 envoie 100 mesures par seconde à l'ESP32 par liaison I2C (400 kHz). L'ESP32 le teste au démarrage et le réinitialise si les données s'arrêtent plus d'une seconde.",
+        },
+      },
+      {
+        name: { en: 'Heart Rate & Oxygen Calculation', fr: "Calcul du pouls et de l'oxygène" },
+        detail: {
+          en: 'A finger is detected when the infrared signal reaches 10,000. The ESP32 then detects beats and computes heart rate (40 to 180 BPM) and SpO₂, smoothed for stability.',
+          fr: "Un doigt est détecté quand le signal infrarouge atteint 10 000. L'ESP32 repère alors les battements et calcule la fréquence cardiaque (de 40 à 180 BPM) et la SpO₂, lissées pour rester stables.",
+        },
+      },
+      {
+        name: { en: 'Real-Time Display', fr: 'Affichage en temps réel' },
+        detail: {
+          en: 'Refreshed 20 times per second, the OLED screen displays the PPG waveform, heart rate, and SpO₂. A small heart icon blinks on each beat.',
+          fr: "L'écran OLED, rafraîchi 20 fois par seconde, montre le signal PPG, la fréquence cardiaque et la SpO₂. Un petit cœur clignote à chaque battement.",
+        },
+      },
+    ],
+    tools: ['ESP32', 'C++', 'MAX30102', 'OLED SSD1306', 'I2C'],
+    mediaGallery: [],
+    evaluationMetrics: [
+      {
+        id: 'ppg-bus',
+        metric: { en: 'I2C Bus & Acquisition', fr: 'Bus I2C & Acquisition' },
+        definition: { en: 'Shared ESP32 GPIO 21/22 bus', fr: 'Bus partagé GPIO 21 (SDA) / GPIO 22 (SCL)' },
+        statusValue: { en: '400 kHz · 100 samples/s', fr: '400 kHz · 100 éch./s' },
+      },
+      {
+        id: 'ppg-hr',
+        metric: { en: 'Heart Rate (HR)', fr: 'Fréquence Cardiaque (FC)' },
+        definition: { en: 'Physiological gate 40–180 BPM', fr: 'Plage 40–180 BPM avec rejet de valeurs aberrantes' },
+        statusValue: { en: '7-beat median', fr: 'Médiane sur 7 battements' },
+      },
+      {
+        id: 'ppg-spo2',
+        metric: { en: 'SpO₂ Saturation', fr: 'Saturation SpO₂' },
+        definition: { en: 'Maxim algorithm over 4 s of signal, then smoothing', fr: 'Algorithme Maxim sur 4 s de signal, puis lissage' },
+        statusValue: { en: 'Updated / 1 s', fr: 'Mise à jour / 1 s' },
+      },
+      {
+        id: 'ppg-oled',
+        metric: { en: 'Display & Robustness', fr: 'Affichage & Robustesse' },
+        definition: { en: 'OLED refresh rate & fault watchdog', fr: 'Cadence OLED & détection coupure capteur' },
+        statusValue: { en: '20 FPS · Auto-recovery', fr: '20 FPS · Reprise >1 s' },
+      },
+    ],
+    codeExcerpts: [],
+    links: {
+      githubUrl: null,
+      demoUrl: null,
+      documentationUrl: null,
+    },
+  },
+  {
+    id: 'single-axis-solar-tracker',
+    indexLabel: '07',
+    title: {
+      en: 'Single-Axis Solar Tracker (Arduino Uno · Dual LDR · SG90)',
+      fr: 'Suiveur Solaire Uniaxial (Arduino Uno · Double LDR · SG90)',
+    },
+    category: [
+      { en: 'Embedded Electronics', fr: 'Électronique Embarquée' },
+      { en: 'Closed-Loop Control', fr: 'Commande en Boucle Fermée' },
+    ],
+    status: 'completed',
+    shortDescription: {
+      en: 'Closed-loop single-axis solar tracker simulated in Tinkercad and built on an Arduino Uno with two LDR sensors (A0/A1) and an SG90 servo (PWM ~9).',
+      fr: "Prototype de suiveur solaire uniaxial simulé sous Tinkercad puis réalisé sur Arduino Uno avec deux capteurs LDR (A0/A1) et un servomoteur SG90 (PWM ~9).",
+    },
+    coverImage: SOLAR_TRACKER_PHOTO_PATH,
+    coverCaption: {
+      en: 'Physical single-axis solar tracker prototype combining an Arduino Uno, breadboard wiring, SG90 micro-servo actuator, and pivoted photovoltaic panel.',
+      fr: 'Prototype physique réunissant une carte Arduino Uno, un câblage sur breadboard, un micro-servomoteur SG90 et un panneau photovoltaïque articulé sur un axe.',
+    },
+    coverIsIllustrative: false,
+    diagramType: 'solar_tracker',
+    overview: {
+      en: 'Embedded electronics prototype designed in Tinkercad and built physically. Two photoresistors (LDRs), placed at the top and bottom of the panel and wired as voltage dividers, continuously measure light intensity. An Arduino Uno compares both readings and drives a servo motor that tilts the panel toward the brighter side.',
+      fr: "Prototype d'électronique embarquée conçu sous Tinkercad puis assemblé physiquement. Deux photorésistances (LDR), placées en haut et en bas du panneau et montées en ponts diviseurs, mesurent l'éclairement en permanence. Une carte Arduino Uno compare les deux mesures et commande un servomoteur qui incline le panneau vers le côté le plus éclairé.",
+    },
+    architectureImage: SOLAR_TRACKER_ARCH_DIAGRAM_PATH,
+    architectureSummary: {
+      en: '',
+      fr: '',
+    },
+    architectureModules: [
+      {
+        name: { en: 'Dual LDR Optical Sensing (A0 / A1)', fr: 'Double Capteur LDR (A0 / A1)' },
+        detail: {
+          en: 'Two photoresistors with 10 kΩ series resistors on the breadboard measure light intensity at the top and bottom of the panel.',
+          fr: "Deux photorésistances avec résistances de 10 kΩ mesurent la lumière reçue en haut et en bas du panneau.",
+        },
+      },
+      {
+        name: { en: 'Arduino Uno Comparison Logic', fr: 'Commande Arduino Uno' },
+        detail: {
+          en: 'Reads A0/A1 on a 0–1023 scale: above a difference of 50 it tracks the brighter side; at 50 or less it steps back toward 90°.',
+          fr: 'Lit A0/A1 (échelle de 0 à 1023) : au-delà d’un écart de 50 le panneau suit la lumière ; à 50 ou moins il revient vers 90°.',
+        },
+      },
+      {
+        name: { en: 'SG90 Servo (PWM ~9) & Pivot', fr: 'Servomoteur SG90 (PWM ~9)' },
+        detail: {
+          en: 'Starts at 90° and adjusts 1° at a time across a 0° to 180° range.',
+          fr: 'Démarre à 90° et ajuste l’inclinaison 1° à la fois sur une course de 0 à 180°.',
+        },
+      },
+      {
+        name: { en: 'Mini Solar Panel (6 V, 1 W)', fr: 'Mini panneau solaire (6 V, 1 W)' },
+        detail: {
+          en: '110 × 60 mm panel pivoting with both LDRs. Used for demonstration and does not power the Arduino.',
+          fr: "Panneau de 110 × 60 mm qui pivote avec les deux LDR. Il sert à la démonstration et n'alimente pas l'Arduino.",
+        },
+      },
+    ],
+    tools: [
+      'Arduino Uno',
+      'C / C++',
+      '2× LDR',
+      { en: 'SG90 Servo', fr: 'Servomoteur SG90' },
+      'Tinkercad',
+    ],
+    mediaGallery: [
+      {
+        id: 'solar-physical-prototype',
+        type: 'image',
+        title: {
+          en: 'Physical Bench Prototype',
+          fr: 'Prototype Matériel Réel',
+        },
+        caption: {
+          en: 'Physical single-axis solar tracker prototype combining an Arduino Uno, breadboard wiring, SG90 micro-servo actuator, and pivoted photovoltaic panel.',
+          fr: 'Prototype physique réunissant une carte Arduino Uno, un câblage sur breadboard, un micro-servomoteur SG90 et un panneau photovoltaïque articulé sur un axe.',
+        },
+        src: SOLAR_TRACKER_PHOTO_PATH,
+        slotTag: { en: 'Hardware Prototype', fr: 'Prototype matériel' },
+      },
+      {
+        id: 'solar-tinkercad-schematic',
+        type: 'image',
+        title: {
+          en: 'Tinkercad Circuit Schematic',
+          fr: 'Schéma de Câblage Tinkercad',
+        },
+        caption: {
+          en: 'Breadboard 5 V / GND wiring, two LDR voltage dividers on A0/A1, and SG90 servo driven by PWM pin ~9.',
+          fr: 'Câblage 5 V / GND sur breadboard, deux ponts diviseurs LDR sur A0/A1 et commande PWM ~9 vers le SG90.',
+        },
+        src: SOLAR_TRACKER_TINKERCAD_PATH,
+        slotTag: { en: 'Tinkercad Schematic', fr: 'Schéma Tinkercad' },
+      },
+    ],
+    evaluationMetrics: [
+      {
+        id: 'solar-mcu',
+        metric: { en: 'Microcontroller', fr: 'Microcontrôleur' },
+        definition: { en: '10-bit ADC & PWM control', fr: 'CAN 10 bits & sortie PWM' },
+        statusValue: { en: 'Arduino Uno', fr: 'Arduino Uno' },
+      },
+      {
+        id: 'solar-sensors',
+        metric: { en: 'Sensors', fr: 'Capteurs' },
+        definition: { en: 'Differential light sensing', fr: "Mesure différentielle d'éclairement" },
+        statusValue: { en: '2× LDR (A0 / A1)', fr: '2× LDR (A0 / A1)' },
+      },
+      {
+        id: 'solar-actuator',
+        metric: { en: 'Actuator', fr: 'Actionneur' },
+        definition: { en: 'Single-axis panel orientation', fr: 'Orientation uniaxiale du panneau' },
+        statusValue: { en: 'SG90 · PWM ~9', fr: 'SG90 · PWM ~9' },
+      },
+      {
+        id: 'solar-step',
+        metric: { en: 'Tilt step', fr: 'Inclinaison' },
+        definition: { en: 'Incremental panel adjustment', fr: 'Pas de rotation du panneau' },
+        statusValue: { en: '1° at a time', fr: '1° à la fois' },
+      },
+      {
+        id: 'solar-range',
+        metric: { en: 'Servo range', fr: 'Course du servomoteur' },
+        definition: { en: 'Angular range and initial position', fr: 'Plage angulaire et position initiale' },
+        statusValue: { en: '0 to 180°, start at 90°', fr: 'de 0 à 180°, départ à 90°' },
+      },
+      {
+        id: 'solar-threshold',
+        metric: { en: 'Threshold', fr: 'Seuil' },
+        definition: { en: '> 50: tracks light · ≤ 50: returns toward 90° (1° at a time, 0–1023 scale)', fr: '> 50 : suit la lumière · ≤ 50 : revient vers 90° (1° à la fois, échelle de 1023)' },
+        statusValue: { en: '50 / 1023', fr: 'écart de 50 / 1023' },
       },
     ],
     codeExcerpts: [],
